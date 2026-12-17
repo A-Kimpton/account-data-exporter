@@ -14,4 +14,6 @@ public class DiaryRegion
 	int completedTierCount;
 	int totalTierCount;
 	boolean allComplete;
+	int tasksCompleted;
+	int tasksTotal;
 }

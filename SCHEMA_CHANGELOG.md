@@ -13,6 +13,20 @@ Bump rules: **major** = breaking change · **minor** = new top-level content blo
 
 ---
 
+## 1.5.1 — diary task progress
+
+**Patch** · additive fields on `achievementDiaries` · backward-compatible.
+
+Each diary tier gains `allTasksDone` (every task done, claimed or not; `complete`
+still means the reward is claimed), `tasksCompleted` and `tasksTotal`. Regions and
+the block itself gain `tasksCompleted` / `tasksTotal` rollups (492 tasks overall).
+
+```json
+"easy": { "complete": false, "value": 0, "allTasksDone": true, "tasksCompleted": 10, "tasksTotal": 10 }
+```
+
+---
+
 ## 1.5.0 — status effects
 
 **Minor** · one new top-level content block · backward-compatible.

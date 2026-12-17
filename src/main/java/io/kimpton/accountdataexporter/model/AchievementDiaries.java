@@ -10,4 +10,6 @@ public class AchievementDiaries
 	int totalTierCount;
 	double completionPercent;
 	List<DiaryRegion> regions;
+	int tasksCompleted;
+	int tasksTotal;
 }
