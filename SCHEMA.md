@@ -24,7 +24,7 @@ A snapshot is produced on a game-tick heartbeat: starting 5 ticks after login, t
 
 | Field | Type | Meaning |
 |-------|------|---------|
-| `schemaVersion` | string | Semantic version of the data shape (e.g. `"1.4.0"`). Currently `1.4.0`. |
+| `schemaVersion` | string | Semantic version of the data shape (e.g. `"1.5.0"`). Currently `1.5.0`. |
 | `exportVersion` | string | Plugin/export build version (e.g. `"0.9.9"`). Informational. |
 
 `schemaVersion` is semver: **major** = breaking shape change (rename/remove/retype a field, restructure a block); **minor** = a new top-level content block added; **patch** = additive fields on an existing block. `1.0.0` was the initial launch. Consumers should branch on the **major** component — minor and patch changes are backward-compatible (treat unknown fields/blocks as optional). Per-version additions (with example blocks) are logged in [SCHEMA_CHANGELOG.md](SCHEMA_CHANGELOG.md).
@@ -55,6 +55,7 @@ absent and null are equivalent: "no data".
 | `exportLootingBag` | `lootingBag` |
 | `exportExtraContainers` | `seedBox`, `tackleBox`, `forestryKit`, `huntsmansKit` |
 | `exportPotionStorage` | `potionStorage` |
+| `exportEffects` | `effects` |
 
 The identity/meta header and value totals (below) are always present.
 
@@ -108,6 +109,22 @@ The identity/meta header and value totals (below) are always present.
 | `weight` | int | kg. |
 | `specialAttackPercent` | double | 0–100 (normalised from the raw 0–1000 varp). |
 | `specialAttackEnabled` | boolean | Whether special attack is toggled on. |
+
+## `effects` (object)
+
+Observed status effects, read straight from client vars on every export. Nothing is
+inferred from timers, inventory or animations, and no durations are exported. Behind the
+"Status effects" toggle. Like every section, it is only exported while logged in, so an
+absent `effects` key means "unavailable", never "clear" or "no prayers". Added in 1.5.0.
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `poison.state` | string | `clear`, `poisoned` or `venomed`. |
+| `poison.immunity` | string | `none`, `antipoison` or `antivenom`. Only non-`none` while `state` is `clear`. |
+| `poison.raw` | int | The poison varp: `0` clear · `1`–`999999` poisoned · `≥ 1000000` venomed · `-38`–`-1` antipoison immunity · `< -38` antivenom immunity. |
+| `antifire.antifire` | boolean | Antifire or extended antifire potion active (they share a varbit). |
+| `antifire.superAntifire` | boolean | Super or extended super antifire potion active (they share a varbit). Dragonfire shields and other non-potion protection are not reflected. |
+| `activePrayers` | string[] | RuneLite `Prayer` enum names (e.g. `PROTECT_FROM_MAGIC`, `RIGOUR`, `RP_ANNIHILATE`). `[]` means the prayers were read and none are on. Deadeye/Eagle Eye and Mystic Vigour/Mystic Might share a slot and are named by whichever is unlocked (the base prayer in LMS). |
 
 ## `location` (object)
 

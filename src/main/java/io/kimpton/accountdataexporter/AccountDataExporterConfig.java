@@ -263,6 +263,18 @@ public interface AccountDataExporterConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "exportEffects",
+		name = "Status effects",
+		description = "<p width='250'>Export poison/venom state, antifire potion protection, and active prayers. Read-only.</p>",
+		section = sectionsSection,
+		position = 18
+	)
+	default boolean exportEffects()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 		keyName = "exportCombatAchievementTasks",
 		name = "Combat achievement task list",
 		description = "<p width='250'>Include the full per-task list in the combat achievements section. Off exports tier totals only, which keeps the snapshot much smaller.</p>",

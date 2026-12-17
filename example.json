@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.4.0",
+  "schemaVersion": "1.5.0",
   "exportVersion": "0.9.8",
   "timestamp": 1782173612072,
   "timestampIso": "2026-06-23T00:13:32.072009500Z",
@@ -19,6 +19,21 @@
     "weight": 30,
     "specialAttackPercent": 100.0,
     "specialAttackEnabled": false
+  },
+  "effects": {
+    "poison": {
+      "state": "clear",
+      "immunity": "antivenom",
+      "raw": -240
+    },
+    "antifire": {
+      "antifire": false,
+      "superAntifire": true
+    },
+    "activePrayers": [
+      "PROTECT_FROM_MAGIC",
+      "RIGOUR"
+    ]
   },
   "location": {
     "loaded": true,

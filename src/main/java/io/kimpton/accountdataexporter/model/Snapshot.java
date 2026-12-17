@@ -30,6 +30,7 @@ public class Snapshot
 	String exportDirectory;
 
 	Status status;
+	Effects effects;
 	Location location;
 	Animation animation;
 	CombatState combat;
