@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.5.0",
+  "schemaVersion": "1.5.1",
   "exportVersion": "0.9.8",
   "timestamp": 1782173612072,
   "timestampIso": "2026-06-23T00:13:32.072009500Z",
@@ -1534,278 +1534,448 @@
         "name": "Ardougne",
         "easy": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 10,
+          "tasksTotal": 10
         },
         "medium": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 12,
+          "tasksTotal": 12
         },
         "hard": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 12
         },
         "elite": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 8
         },
         "completedTierCount": 2,
         "totalTierCount": 4,
-        "allComplete": false
+        "allComplete": false,
+        "tasksCompleted": 22,
+        "tasksTotal": 42
       },
       {
         "key": "desert",
         "name": "Desert",
         "easy": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 11,
+          "tasksTotal": 11
         },
         "medium": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 12
         },
         "hard": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 10
         },
         "elite": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 6
         },
         "completedTierCount": 1,
         "totalTierCount": 4,
-        "allComplete": false
+        "allComplete": false,
+        "tasksCompleted": 11,
+        "tasksTotal": 39
       },
       {
         "key": "falador",
         "name": "Falador",
         "easy": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 11,
+          "tasksTotal": 11
         },
         "medium": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 14,
+          "tasksTotal": 14
         },
         "hard": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 11
         },
         "elite": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 6
         },
         "completedTierCount": 2,
         "totalTierCount": 4,
-        "allComplete": false
+        "allComplete": false,
+        "tasksCompleted": 25,
+        "tasksTotal": 42
       },
       {
         "key": "fremennik",
         "name": "Fremennik",
         "easy": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 10,
+          "tasksTotal": 10
         },
         "medium": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 9,
+          "tasksTotal": 9
         },
         "hard": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 9
         },
         "elite": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 6
         },
         "completedTierCount": 2,
         "totalTierCount": 4,
-        "allComplete": false
+        "allComplete": false,
+        "tasksCompleted": 19,
+        "tasksTotal": 34
       },
       {
         "key": "kandarin",
         "name": "Kandarin",
         "easy": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 11,
+          "tasksTotal": 11
         },
         "medium": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 14,
+          "tasksTotal": 14
         },
         "hard": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 11
         },
         "elite": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 7
         },
         "completedTierCount": 2,
         "totalTierCount": 4,
-        "allComplete": false
+        "allComplete": false,
+        "tasksCompleted": 25,
+        "tasksTotal": 43
       },
       {
         "key": "karamja",
         "name": "Karamja",
         "easy": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 10,
+          "tasksTotal": 10
         },
         "medium": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 19,
+          "tasksTotal": 19
         },
         "hard": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 10
         },
         "elite": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 5
         },
         "completedTierCount": 2,
         "totalTierCount": 4,
-        "allComplete": false
+        "allComplete": false,
+        "tasksCompleted": 29,
+        "tasksTotal": 44
       },
       {
         "key": "kourend_kebos",
         "name": "Kourend & Kebos",
         "easy": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 12,
+          "tasksTotal": 12
         },
         "medium": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 13,
+          "tasksTotal": 13
         },
         "hard": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 10
         },
         "elite": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 8
         },
         "completedTierCount": 2,
         "totalTierCount": 4,
-        "allComplete": false
+        "allComplete": false,
+        "tasksCompleted": 25,
+        "tasksTotal": 43
       },
       {
         "key": "lumbridge_draynor",
         "name": "Lumbridge & Draynor",
         "easy": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 12,
+          "tasksTotal": 12
         },
         "medium": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 12,
+          "tasksTotal": 12
         },
         "hard": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 11
         },
         "elite": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 6
         },
         "completedTierCount": 2,
         "totalTierCount": 4,
-        "allComplete": false
+        "allComplete": false,
+        "tasksCompleted": 24,
+        "tasksTotal": 41
       },
       {
         "key": "morytania",
         "name": "Morytania",
         "easy": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 11,
+          "tasksTotal": 11
         },
         "medium": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 11,
+          "tasksTotal": 11
         },
         "hard": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 10,
+          "tasksTotal": 10
         },
         "elite": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 6
         },
         "completedTierCount": 3,
         "totalTierCount": 4,
-        "allComplete": false
+        "allComplete": false,
+        "tasksCompleted": 32,
+        "tasksTotal": 38
       },
       {
         "key": "varrock",
         "name": "Varrock",
         "easy": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 14,
+          "tasksTotal": 14
         },
         "medium": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 13,
+          "tasksTotal": 13
         },
         "hard": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 10,
+          "tasksTotal": 10
         },
         "elite": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 5
         },
         "completedTierCount": 3,
         "totalTierCount": 4,
-        "allComplete": false
+        "allComplete": false,
+        "tasksCompleted": 37,
+        "tasksTotal": 42
       },
       {
         "key": "western_provinces",
         "name": "Western Provinces",
         "easy": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 11,
+          "tasksTotal": 11
         },
         "medium": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 13
         },
         "hard": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 13
         },
         "elite": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 7
         },
         "completedTierCount": 1,
         "totalTierCount": 4,
-        "allComplete": false
+        "allComplete": false,
+        "tasksCompleted": 11,
+        "tasksTotal": 44
       },
       {
         "key": "wilderness",
         "name": "Wilderness",
         "easy": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 12,
+          "tasksTotal": 12
         },
         "medium": {
           "complete": true,
-          "value": 1
+          "value": 1,
+          "allTasksDone": true,
+          "tasksCompleted": 11,
+          "tasksTotal": 11
         },
         "hard": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 10
         },
         "elite": {
           "complete": false,
-          "value": 0
+          "value": 0,
+          "allTasksDone": false,
+          "tasksCompleted": 0,
+          "tasksTotal": 7
         },
         "completedTierCount": 2,
         "totalTierCount": 4,
-        "allComplete": false
+        "allComplete": false,
+        "tasksCompleted": 23,
+        "tasksTotal": 40
       }
-    ]
+    ],
+    "tasksCompleted": 283,
+    "tasksTotal": 492
   },
   "combatAchievements": {
     "completed": 55,

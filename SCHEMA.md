@@ -24,7 +24,7 @@ A snapshot is produced on a game-tick heartbeat: starting 5 ticks after login, t
 
 | Field | Type | Meaning |
 |-------|------|---------|
-| `schemaVersion` | string | Semantic version of the data shape (e.g. `"1.5.0"`). Currently `1.5.0`. |
+| `schemaVersion` | string | Semantic version of the data shape (e.g. `"1.5.1"`). Currently `1.5.1`. |
 | `exportVersion` | string | Plugin/export build version (e.g. `"0.9.9"`). Informational. |
 
 `schemaVersion` is semver: **major** = breaking shape change (rename/remove/retype a field, restructure a block); **minor** = a new top-level content block added; **patch** = additive fields on an existing block. `1.0.0` was the initial launch. Consumers should branch on the **major** component — minor and patch changes are backward-compatible (treat unknown fields/blocks as optional). Per-version additions (with example blocks) are logged in [SCHEMA_CHANGELOG.md](SCHEMA_CHANGELOG.md).
@@ -266,8 +266,10 @@ last-known-good copy is retained and served when the live container is unavailab
 |-------|------|-------|
 | `completedTierCount` | int | Completed tiers across all regions. |
 | `totalTierCount` | int | `regions * 4`. |
-| `completionPercent` | double | 0–100. |
+| `completionPercent` | double | 0–100, by claimed tiers. |
 | `regions` | array | Per-region (below). |
+| `tasksCompleted` | int | Completed tasks across all regions (1.5.1+). |
+| `tasksTotal` | int | Total tasks across all regions: 492 (1.5.1+). |
 
 ### diary region
 
@@ -275,10 +277,23 @@ last-known-good copy is retained and served when the live container is unavailab
 |-------|------|-------|
 | `key` | string | Slug (e.g. `lumbridge_draynor`). |
 | `name` | string | Display name. |
-| `easy`,`medium`,`hard`,`elite` | object | `{ "complete": bool, "value": int }` (raw reward varbit value). |
-| `completedTierCount` | int | 0–4. |
+| `easy`,`medium`,`hard`,`elite` | object | Diary tier (below). |
+| `completedTierCount` | int | 0–4, by claimed tiers. |
 | `totalTierCount` | int | 4. |
-| `allComplete` | boolean | |
+| `allComplete` | boolean | All four tier rewards claimed. |
+| `tasksCompleted` | int | Completed tasks in this region (1.5.1+). |
+| `tasksTotal` | int | Tasks in this region (1.5.1+). |
+
+### diary tier
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `complete` | boolean | The tier's reward has been **claimed**. |
+| `value` | int | Raw reward varbit value. |
+| `allTasksDone` | boolean | Every task in the tier is done, whether or not the reward is claimed yet (1.5.1+). |
+| `tasksCompleted` | int | Completed tasks in the tier, from the game's count varbit (1.5.1+). |
+| `tasksTotal` | int | Tasks in the tier. The client doesn't hold this, so it's the fixed count from the OSRS Wiki (1.5.1+). |
+| `tasks` | array \| absent | `{ "name": string, "completed": bool }` per task (1.5.1+). `name` is a short label (e.g. `Steal Cake`), not the journal's full text. Omitted when the "Diary task list" config toggle is off; the counts above are always present. |
 
 ## `combatAchievements` (object)
 
