@@ -2,6 +2,7 @@ package io.kimpton.accountdataexporter.exporters;
 
 import io.kimpton.accountdataexporter.model.AchievementDiaries;
 import io.kimpton.accountdataexporter.model.DiaryRegion;
+import io.kimpton.accountdataexporter.model.DiaryTask;
 import io.kimpton.accountdataexporter.model.DiaryTier;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +21,9 @@ public class AchievementDiaryBuilder
 	@Inject
 	private Client client;
 
+	// Set per build(); only read on the client thread during that call.
+	private boolean includeTasks;
+
 	/** Reward, done and count varbits plus the task total for one tier. */
 	private static final class Tier
 	{
@@ -37,8 +41,9 @@ public class AchievementDiaryBuilder
 		}
 	}
 
-	public AchievementDiaries build()
+	public AchievementDiaries build(boolean includeTasks)
 	{
+		this.includeTasks = includeTasks;
 		List<DiaryRegion> regions = new ArrayList<>();
 
 		regions.add(region("ardougne", "Ardougne",
@@ -121,7 +126,8 @@ public class AchievementDiaryBuilder
 
 	private DiaryRegion region(String key, String name, Tier easy, Tier medium, Tier hard, Tier elite)
 	{
-		DiaryTier[] tiers = {tier(easy), tier(medium), tier(hard), tier(elite)};
+		DiaryTier[] tiers = {tier(key, DiaryTaskTable.EASY, easy), tier(key, DiaryTaskTable.MEDIUM, medium),
+			tier(key, DiaryTaskTable.HARD, hard), tier(key, DiaryTaskTable.ELITE, elite)};
 
 		int completed = 0;
 		int tasksCompleted = 0;
@@ -137,11 +143,25 @@ public class AchievementDiaryBuilder
 			completed, 4, completed == 4, tasksCompleted, tasksTotal);
 	}
 
-	private DiaryTier tier(Tier tier)
+	private DiaryTier tier(String region, int tierIndex, Tier tier)
 	{
 		int reward = client.getVarbitValue(tier.reward);
 		int count = client.getVarbitValue(tier.count);
 		boolean allDone = tier.done == NO_DONE_VARBIT ? count >= tier.total : client.getVarbitValue(tier.done) > 0;
-		return new DiaryTier(reward > 0, reward, allDone, count, tier.total);
+		return new DiaryTier(reward > 0, reward, allDone, count, tier.total,
+			includeTasks ? tasks(region, tierIndex) : null);
+	}
+
+	private List<DiaryTask> tasks(String region, int tierIndex)
+	{
+		List<DiaryTask> out = new ArrayList<>();
+		for (DiaryTaskTable.Task task : DiaryTaskTable.TASKS)
+		{
+			if (task.tier == tierIndex && task.region.equals(region))
+			{
+				out.add(new DiaryTask(task.name, task.done.test(client)));
+			}
+		}
+		return out;
 	}
 }

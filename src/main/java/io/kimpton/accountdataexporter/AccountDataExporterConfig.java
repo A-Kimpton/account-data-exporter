@@ -275,6 +275,18 @@ public interface AccountDataExporterConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "exportDiaryTasks",
+		name = "Diary task list",
+		description = "<p width='250'>Include every achievement diary task and whether it's done. Off exports per-tier counts only.</p>",
+		section = sectionsSection,
+		position = 19
+	)
+	default boolean exportDiaryTasks()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 		keyName = "exportCombatAchievementTasks",
 		name = "Combat achievement task list",
 		description = "<p width='250'>Include the full per-task list in the combat achievements section. Off exports tier totals only, which keeps the snapshot much smaller.</p>",

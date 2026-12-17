@@ -242,7 +242,7 @@ class SnapshotService
 		}
 		if (config.exportAchievementDiaries())
 		{
-			b.achievementDiaries(achievementDiaryBuilder.build());
+			b.achievementDiaries(achievementDiaryBuilder.build(config.exportDiaryTasks()));
 		}
 		if (config.exportCombatAchievements())
 		{

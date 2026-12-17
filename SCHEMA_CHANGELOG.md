@@ -18,11 +18,16 @@ Bump rules: **major** = breaking change · **minor** = new top-level content blo
 **Patch** · additive fields on `achievementDiaries` · backward-compatible.
 
 Each diary tier gains `allTasksDone` (every task done, claimed or not; `complete`
-still means the reward is claimed), `tasksCompleted` and `tasksTotal`. Regions and
-the block itself gain `tasksCompleted` / `tasksTotal` rollups (492 tasks overall).
+still means the reward is claimed), `tasksCompleted`, `tasksTotal`, and a `tasks`
+list of `{ name, completed }` (behind the new "Diary task list" toggle, default on).
+Regions and the block itself gain `tasksCompleted` / `tasksTotal` rollups (492 tasks
+overall).
 
 ```json
-"easy": { "complete": false, "value": 0, "allTasksDone": true, "tasksCompleted": 10, "tasksTotal": 10 }
+"easy": {
+  "complete": true, "value": 1, "allTasksDone": true, "tasksCompleted": 10, "tasksTotal": 10,
+  "tasks": [ { "name": "Essence Mine", "completed": true }, { "name": "Steal Cake", "completed": true }, "..." ]
+}
 ```
 
 ---

@@ -293,6 +293,7 @@ last-known-good copy is retained and served when the live container is unavailab
 | `allTasksDone` | boolean | Every task in the tier is done, whether or not the reward is claimed yet (1.5.1+). |
 | `tasksCompleted` | int | Completed tasks in the tier, from the game's count varbit (1.5.1+). |
 | `tasksTotal` | int | Tasks in the tier. The client doesn't hold this, so it's the fixed count from the OSRS Wiki (1.5.1+). |
+| `tasks` | array \| absent | `{ "name": string, "completed": bool }` per task (1.5.1+). `name` is a short label (e.g. `Steal Cake`), not the journal's full text. Omitted when the "Diary task list" config toggle is off; the counts above are always present. |
 
 ## `combatAchievements` (object)
 
