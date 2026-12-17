@@ -13,6 +13,22 @@ Bump rules: **major** = breaking change · **minor** = new top-level content blo
 
 ---
 
+## 1.6.0 — Giants' Foundry
+
+**Minor** · one new top-level content block · backward-compatible.
+
+`giantsFoundry`: Foundry Reputation and the unlock state of all 15 purchasable moulds
+(5 fortes, 5 blades, 5 tips). Toggle default on.
+
+```json
+"giantsFoundry": {
+  "reputation": 1383, "mouldsUnlocked": 15, "mouldsTotal": 15,
+  "moulds": [ { "name": "Stiletto Forte", "type": "forte", "unlocked": true }, "..." ]
+}
+```
+
+---
+
 ## 1.5.1 — diary task progress
 
 **Patch** · additive fields on `achievementDiaries` · backward-compatible.

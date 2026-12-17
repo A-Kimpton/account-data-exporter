@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.5.1",
+  "schemaVersion": "1.6.0",
   "exportVersion": "0.9.8",
   "timestamp": 1782173612072,
   "timestampIso": "2026-06-23T00:13:32.072009500Z",
@@ -5776,6 +5776,28 @@
         "known": false,
         "active": false
       }
+    ]
+  },
+  "giantsFoundry": {
+    "reputation": 1383,
+    "mouldsUnlocked": 6,
+    "mouldsTotal": 15,
+    "moulds": [
+      { "name": "Stiletto Forte", "type": "forte", "unlocked": true },
+      { "name": "Defender Base", "type": "forte", "unlocked": true },
+      { "name": "Juggernaut Forte", "type": "forte", "unlocked": false },
+      { "name": "Chopper Forte +1", "type": "forte", "unlocked": false },
+      { "name": "Spiker!", "type": "forte", "unlocked": false },
+      { "name": "Flamberge Blade", "type": "blade", "unlocked": true },
+      { "name": "Serpent Blade", "type": "blade", "unlocked": true },
+      { "name": "Claymore Blade", "type": "blade", "unlocked": false },
+      { "name": "Fleur de Blade", "type": "blade", "unlocked": false },
+      { "name": "Choppa!", "type": "blade", "unlocked": false },
+      { "name": "Corrupted Point", "type": "tip", "unlocked": true },
+      { "name": "Defenders Tip", "type": "tip", "unlocked": true },
+      { "name": "Serrated Tip", "type": "tip", "unlocked": false },
+      { "name": "Needle Point", "type": "tip", "unlocked": false },
+      { "name": "The Point!", "type": "tip", "unlocked": false }
     ]
   }
 }
