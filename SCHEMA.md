@@ -51,6 +51,10 @@ absent and null are equivalent: "no data".
 | `exportSlayer` | `slayer` |
 | `exportHunterRumours` | `hunterRumours` |
 | `exportCombat` | `combat` |
+| `exportSeedVault` | `seedVault` |
+| `exportLootingBag` | `lootingBag` |
+| `exportExtraContainers` | `seedBox`, `tackleBox`, `forestryKit`, `huntsmansKit` |
+| `exportPotionStorage` | `potionStorage` |
 
 The identity/meta header and value totals (below) are always present.
 
@@ -396,7 +400,8 @@ bank is opened. Finished potions are one stack of the **1-dose** item with
 price ÷ 4, falling back to the next highest dose with a price, since 1-dose GE
 prices are often off per dose); unfinished potions use the unf item with `quantity` =
 count; stored vials are a `Vial` stack. Behind the "Potion storage" toggle.
-Added in 1.4.0.
+Not included in `knownAccountValue` (like the other storage containers); add
+`potionStorage.value` yourself if you want it counted. Added in 1.4.0.
 
 ## `bankTags` (object, integration)
 

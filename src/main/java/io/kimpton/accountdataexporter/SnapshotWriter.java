@@ -1,6 +1,7 @@
 package io.kimpton.accountdataexporter;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import io.kimpton.accountdataexporter.model.Snapshot;
 import java.io.File;
@@ -10,6 +11,7 @@ import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.util.Map;
 import java.util.concurrent.ScheduledExecutorService;
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -60,7 +62,7 @@ class SnapshotWriter
 		{
 			synchronized (this)
 			{
-				String content = contentKey(snapshot);
+				String content = contentKey(gson, snapshot);
 				long now = System.currentTimeMillis();
 				boolean unchanged = content != null && content.equals(lastContent)
 					&& rsn != null && rsn.equals(lastRsn);
@@ -94,7 +96,7 @@ class SnapshotWriter
 
 	/** Serializes the snapshot with the always-changing fields removed, for change detection.
 	 *  Returns null if serialization fails (treated as "changed"). */
-	private String contentKey(Snapshot snapshot)
+	static String contentKey(Gson gson, Snapshot snapshot)
 	{
 		try
 		{
@@ -103,13 +105,14 @@ class SnapshotWriter
 			{
 				tree.remove(field);
 			}
-			// Containers refresh lastSeenTimestamp on every export even when their
-			// items are identical — ignore it, or nothing would ever look unchanged.
-			for (String container : new String[]{"inventory", "equipment", "bank"})
+			// Live containers refresh lastSeenTimestamp on every export even when their
+			// items are identical — ignore it on every container, or nothing would ever
+			// look unchanged while one is open (e.g. potion storage with the bank open).
+			for (Map.Entry<String, JsonElement> section : tree.entrySet())
 			{
-				if (tree.get(container) != null && tree.get(container).isJsonObject())
+				if (section.getValue().isJsonObject())
 				{
-					tree.getAsJsonObject(container).remove("lastSeenTimestamp");
+					section.getValue().getAsJsonObject().remove("lastSeenTimestamp");
 				}
 			}
 			return tree.toString();
