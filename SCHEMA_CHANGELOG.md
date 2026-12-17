@@ -13,6 +13,25 @@ Bump rules: **major** = breaking change · **minor** = new top-level content blo
 
 ---
 
+## 1.5.0 — status effects
+
+**Minor** · one new top-level content block · backward-compatible.
+
+`effects`: poison/venom state (with antipoison/antivenom immunity and the raw varp),
+antifire and super antifire potion protection, and the list of active prayers by
+`Prayer` enum name. An empty `activePrayers` is an observed "none on"; an absent
+block means unavailable. Toggle default on.
+
+```json
+"effects": {
+  "poison": { "state": "venomed", "immunity": "none", "raw": 1000004 },
+  "antifire": { "antifire": false, "superAntifire": true },
+  "activePrayers": ["PROTECT_FROM_MAGIC", "RIGOUR"]
+}
+```
+
+---
+
 ## 1.4.0 — potion storage
 
 **Minor** · one new top-level content block · backward-compatible.
