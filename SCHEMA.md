@@ -24,7 +24,7 @@ A snapshot is produced on a game-tick heartbeat: starting 5 ticks after login, t
 
 | Field | Type | Meaning |
 |-------|------|---------|
-| `schemaVersion` | string | Semantic version of the data shape (e.g. `"1.5.1"`). Currently `1.5.1`. |
+| `schemaVersion` | string | Semantic version of the data shape (e.g. `"1.6.0"`). Currently `1.6.0`. |
 | `exportVersion` | string | Plugin/export build version (e.g. `"0.10.0"`). Informational. |
 
 `schemaVersion` is semver: **major** = breaking shape change (rename/remove/retype a field, restructure a block); **minor** = a new top-level content block added; **patch** = additive fields on an existing block. `1.0.0` was the initial launch. Consumers should branch on the **major** component — minor and patch changes are backward-compatible (treat unknown fields/blocks as optional). Per-version additions (with example blocks) are logged in [SCHEMA_CHANGELOG.md](SCHEMA_CHANGELOG.md).
@@ -56,6 +56,7 @@ absent and null are equivalent: "no data".
 | `exportExtraContainers` | `seedBox`, `tackleBox`, `forestryKit`, `huntsmansKit` |
 | `exportPotionStorage` | `potionStorage` |
 | `exportEffects` | `effects` |
+| `exportGiantsFoundry` | `giantsFoundry` |
 
 The identity/meta header and value totals (below) are always present.
 
@@ -523,6 +524,21 @@ tracked anything for the account, `available` is `false` and the other fields ar
 | `active` | boolean | Whether this is the currently-active master. |
 
 ---
+
+## `giantsFoundry` (object)
+
+Giants' Foundry reward-shop state, read from client vars. Behind the "Giants' Foundry" toggle.
+Added in 1.6.0.
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `reputation` | int | Foundry Reputation balance (Kovac's shop currency). |
+| `mouldsUnlocked` | int | Purchasable moulds unlocked, 0–15. |
+| `mouldsTotal` | int | 15. The 18 free moulds (6 per part) aren't listed. |
+| `moulds` | array | All 15 purchasable moulds, locked ones included: `{ "name": string, "type": "forte" \| "blade" \| "tip", "unlocked": bool }`. |
+
+Not exported: the sword in progress (temperature changes constantly) and the Smiths' Uniform,
+double ammo mould and colossal blade, which are items and show up in the item containers.
 
 ## Notes for consumers
 

@@ -156,6 +156,7 @@ public class ModelSerializationTest
 		// Null sections must not appear as keys, so consumers can treat absent as "not exported".
 		Assert.assertFalse(json.contains("\"slayer\""));
 		Assert.assertFalse(json.contains("\"bank\""));
+		Assert.assertFalse(json.contains("\"giantsFoundry\""));
 		Assert.assertTrue(json.contains("\"rsn\":\"Zezima\""));
 	}
 }

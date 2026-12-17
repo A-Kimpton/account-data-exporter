@@ -58,6 +58,7 @@ public class Snapshot
 	CombatAchievements combatAchievements;
 	SlayerState slayer;
 	HunterRumours hunterRumours;
+	GiantsFoundry giantsFoundry;
 	BankTags bankTags;
 	InventorySetups inventorySetups;
 }

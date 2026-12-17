@@ -287,6 +287,18 @@ public interface AccountDataExporterConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "exportGiantsFoundry",
+		name = "Giants' Foundry",
+		description = "<p width='250'>Export Giants' Foundry reputation and which of the 15 purchasable moulds are unlocked.</p>",
+		section = sectionsSection,
+		position = 20
+	)
+	default boolean exportGiantsFoundry()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 		keyName = "exportCombatAchievementTasks",
 		name = "Combat achievement task list",
 		description = "<p width='250'>Include the full per-task list in the combat achievements section. Off exports tier totals only, which keeps the snapshot much smaller.</p>",

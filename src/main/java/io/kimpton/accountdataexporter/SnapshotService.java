@@ -3,6 +3,7 @@ package io.kimpton.accountdataexporter;
 import io.kimpton.accountdataexporter.exporters.AchievementDiaryBuilder;
 import io.kimpton.accountdataexporter.exporters.CombatAchievementBuilder;
 import io.kimpton.accountdataexporter.exporters.EffectsBuilder;
+import io.kimpton.accountdataexporter.exporters.GiantsFoundryBuilder;
 import io.kimpton.accountdataexporter.exporters.GrandExchangeBuilder;
 import io.kimpton.accountdataexporter.exporters.BankTagsBuilder;
 import io.kimpton.accountdataexporter.exporters.HunterRumourBuilder;
@@ -47,7 +48,7 @@ class SnapshotService
 {
 	// Semantic schema version: major = breaking shape change, minor = new top-level
 	// content block, patch = additive fields on an existing block. 1.0.0 = launch.
-	static final String SCHEMA_VERSION = "1.5.1";
+	static final String SCHEMA_VERSION = "1.6.0";
 	static final String EXPORT_VERSION = "0.10.0";
 
 	@Inject
@@ -64,6 +65,9 @@ class SnapshotService
 
 	@Inject
 	private EffectsBuilder effectsBuilder;
+
+	@Inject
+	private GiantsFoundryBuilder giantsFoundryBuilder;
 
 	@Inject
 	private AchievementDiaryBuilder achievementDiaryBuilder;
@@ -255,6 +259,10 @@ class SnapshotService
 		if (config.exportHunterRumours())
 		{
 			b.hunterRumours(hunterRumourBuilder.build());
+		}
+		if (config.exportGiantsFoundry())
+		{
+			b.giantsFoundry(giantsFoundryBuilder.build());
 		}
 		if (config.exportBankTags())
 		{
