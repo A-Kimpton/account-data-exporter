@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.6.0",
+  "schemaVersion": "1.7.0",
   "exportVersion": "0.9.8",
   "timestamp": 1782173612072,
   "timestampIso": "2026-06-23T00:13:32.072009500Z",
@@ -5798,6 +5798,57 @@
       { "name": "Serrated Tip", "type": "tip", "unlocked": false },
       { "name": "Needle Point", "type": "tip", "unlocked": false },
       { "name": "The Point!", "type": "tip", "unlocked": false }
+    ]
+  },
+  "sailingIslands": {
+    "amenitiesBuilt": 5,
+    "amenitiesTotal": 29,
+    "amenities": [
+      { "island": "Chinchompa Island", "name": "Cooking pot", "built": true },
+      { "island": "Vatrachos Island", "name": "Potter's wheel", "built": true },
+      { "island": "Vatrachos Island", "name": "Pottery oven", "built": false },
+      { "island": "Vatrachos Island", "name": "Rowboat", "built": false },
+      { "island": "Vatrachos Island", "name": "Water pump", "built": true },
+      { "island": "The Onyx Crest", "name": "Bank chest", "built": false },
+      { "island": "The Onyx Crest", "name": "Furnace", "built": false },
+      { "island": "The Onyx Crest", "name": "Water pump", "built": true },
+      { "island": "Anglers' Retreat", "name": "Cooking pot", "built": false },
+      { "island": "Anglers' Retreat", "name": "Rowboat", "built": false },
+      { "island": "Anglers' Retreat", "name": "Spinning wheel", "built": false },
+      { "island": "Laguna Aurorae", "name": "Cooking pot", "built": true },
+      { "island": "Laguna Aurorae", "name": "Loom", "built": false },
+      { "island": "Laguna Aurorae", "name": "Water pump", "built": false },
+      { "island": "Charred Island", "name": "Anvil", "built": false },
+      { "island": "Charred Island", "name": "Bank chest", "built": false },
+      { "island": "Tear of the Soul", "name": "Rowboat", "built": false },
+      { "island": "Wyrmscraig", "name": "Bank chest", "built": false },
+      { "island": "The Crown Jewel", "name": "Cooking pot", "built": false },
+      { "island": "Deepfin Point", "name": "Bank chest 1", "built": false },
+      { "island": "Deepfin Point", "name": "Bank chest 2", "built": false },
+      { "island": "Sunbleak Island", "name": "Bank chest", "built": false },
+      { "island": "Sunbleak Island", "name": "Cooking pot", "built": false },
+      { "island": "Sunbleak Island", "name": "Water pump", "built": false },
+      { "island": "Ynysdail", "name": "Rowboat", "built": false },
+      { "island": "Buccaneers' Haven", "name": "Anvil", "built": false },
+      { "island": "Buccaneers' Haven", "name": "Bank chest", "built": false },
+      { "island": "Buccaneers' Haven", "name": "Furnace", "built": false },
+      { "island": "Buccaneers' Haven", "name": "Rowboat", "built": false }
+    ],
+    "schematicsLearned": 1,
+    "schematicsTotal": 12,
+    "schematics": [
+      { "name": "Salvaging station", "learned": true, "lockboxIsland": "Chinchompa Island", "lockboxOpened": true },
+      { "name": "Gale catcher", "learned": false, "lockboxIsland": "Anglers' Retreat", "lockboxOpened": false },
+      { "name": "Rosewood hull", "learned": false, "lockboxIsland": "Shimmering Atoll", "lockboxOpened": false },
+      { "name": "Rosewood cargo hold", "learned": false, "lockboxIsland": "The Crown Jewel", "lockboxOpened": false },
+      { "name": "Dragon cannon", "learned": false, "lockboxIsland": "Deepfin Point", "lockboxOpened": false },
+      { "name": "Dragon helm", "learned": false, "lockboxIsland": "Sunbleak Island", "lockboxOpened": false },
+      { "name": "Dragon salvaging hook", "learned": false, "lockboxIsland": "Lledrith Island", "lockboxOpened": false },
+      { "name": "Eternal brazier", "learned": false, "lockboxIsland": "Buccaneers' Haven", "lockboxOpened": false },
+      { "name": "Rosewood & cotton sails", "learned": false, "lockboxIsland": "Brittle Isle", "lockboxOpened": false },
+      { "name": "Dragon keel", "learned": false, "lockboxIsland": "Grimstone", "lockboxOpened": false },
+      { "name": "Ballistic attractor", "learned": false },
+      { "name": "Bosun's workbench", "learned": false }
     ]
   }
 }

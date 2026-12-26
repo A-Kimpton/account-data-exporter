@@ -24,7 +24,7 @@ A snapshot is produced on a game-tick heartbeat: starting 5 ticks after login, t
 
 | Field | Type | Meaning |
 |-------|------|---------|
-| `schemaVersion` | string | Semantic version of the data shape (e.g. `"1.6.0"`). Currently `1.6.0`. |
+| `schemaVersion` | string | Semantic version of the data shape (e.g. `"1.7.0"`). Currently `1.7.0`. |
 | `exportVersion` | string | Plugin/export build version (e.g. `"0.10.0"`). Informational. |
 
 `schemaVersion` is semver: **major** = breaking shape change (rename/remove/retype a field, restructure a block); **minor** = a new top-level content block added; **patch** = additive fields on an existing block. `1.0.0` was the initial launch. Consumers should branch on the **major** component — minor and patch changes are backward-compatible (treat unknown fields/blocks as optional). Per-version additions (with example blocks) are logged in [SCHEMA_CHANGELOG.md](SCHEMA_CHANGELOG.md).
@@ -57,6 +57,7 @@ absent and null are equivalent: "no data".
 | `exportPotionStorage` | `potionStorage` |
 | `exportEffects` | `effects` |
 | `exportGiantsFoundry` | `giantsFoundry` |
+| `exportSailingIslands` | `sailingIslands` |
 
 The identity/meta header and value totals (below) are always present.
 
@@ -539,6 +540,33 @@ Added in 1.6.0.
 
 Not exported: the sword in progress (temperature changes constantly) and the Smiths' Uniform,
 double ammo mould and colossal blade, which are items and show up in the item containers.
+
+---
+
+## `sailingIslands` (object)
+
+Sailing island progress, read from client vars. Behind the "Sailing islands" toggle.
+Added in 1.7.0.
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `amenitiesBuilt` | int | Island amenities built, 0 to 29. |
+| `amenitiesTotal` | int | 29. |
+| `amenities` | array | All 29 amenities, unbuilt ones included: `{ "island": string, "name": string, "built": bool }`. `name` is unique per island (Deepfin Point has `Bank chest 1` and `Bank chest 2`). |
+| `schematicsLearned` | int | Lost schematics learned, 0 to 12. |
+| `schematicsTotal` | int | 12. |
+| `schematics` | array | All 12 lost schematics, see below. |
+
+Each entry in `schematics`:
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `name` | string | Schematic name without the "schematic" suffix, e.g. `Gale catcher`. |
+| `learned` | boolean | Whether the schematic is learned. |
+| `lockboxIsland` | string \| absent | Island with the lockbox that holds it. Absent for `Ballistic attractor` and `Bosun's workbench`, which come from NPCs. |
+| `lockboxOpened` | boolean \| absent | Whether that lockbox has been opened. Absent for the same two. |
+
+Not exported: small keys and medallion fragments, which are items and show up in the item containers.
 
 ## Notes for consumers
 

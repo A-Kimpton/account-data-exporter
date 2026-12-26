@@ -59,6 +59,7 @@ public class Snapshot
 	SlayerState slayer;
 	HunterRumours hunterRumours;
 	GiantsFoundry giantsFoundry;
+	SailingIslands sailingIslands;
 	BankTags bankTags;
 	InventorySetups inventorySetups;
 }
