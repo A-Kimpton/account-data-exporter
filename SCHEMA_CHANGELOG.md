@@ -13,6 +13,24 @@ Bump rules: **major** = breaking change · **minor** = new top-level content blo
 
 ---
 
+## 1.7.0: Sailing islands
+
+**Minor** · one new top-level content block · backward-compatible.
+
+`sailingIslands`: which of the 29 island amenities are built, and for the 12 lost schematics
+whether each is learned and its lockbox opened. Toggle default on.
+
+```json
+"sailingIslands": {
+  "amenitiesBuilt": 9, "amenitiesTotal": 29,
+  "amenities": [ { "island": "Vatrachos Island", "name": "Pottery oven", "built": false }, "..." ],
+  "schematicsLearned": 1, "schematicsTotal": 12,
+  "schematics": [ { "name": "Gale catcher", "learned": false, "lockboxIsland": "Anglers' Retreat", "lockboxOpened": false }, "..." ]
+}
+```
+
+---
+
 ## 1.6.0 — Giants' Foundry
 
 **Minor** · one new top-level content block · backward-compatible.
