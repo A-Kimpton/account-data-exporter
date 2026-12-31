@@ -33,6 +33,7 @@ public class Snapshot
 	Effects effects;
 	Location location;
 	Animation animation;
+	Camera camera;
 	CombatState combat;
 
 	long carriedValue;

@@ -24,7 +24,7 @@ A snapshot is produced on a game-tick heartbeat: starting 5 ticks after login, t
 
 | Field | Type | Meaning |
 |-------|------|---------|
-| `schemaVersion` | string | Semantic version of the data shape (e.g. `"1.6.0"`). Currently `1.6.0`. |
+| `schemaVersion` | string | Semantic version of the data shape (e.g. `"1.7.0"`). Currently `1.7.0`. |
 | `exportVersion` | string | Plugin/export build version (e.g. `"0.10.0"`). Informational. |
 
 `schemaVersion` is semver: **major** = breaking shape change (rename/remove/retype a field, restructure a block); **minor** = a new top-level content block added; **patch** = additive fields on an existing block. `1.0.0` was the initial launch. Consumers should branch on the **major** component — minor and patch changes are backward-compatible (treat unknown fields/blocks as optional). Per-version additions (with example blocks) are logged in [SCHEMA_CHANGELOG.md](SCHEMA_CHANGELOG.md).
@@ -57,6 +57,7 @@ absent and null are equivalent: "no data".
 | `exportPotionStorage` | `potionStorage` |
 | `exportEffects` | `effects` |
 | `exportGiantsFoundry` | `giantsFoundry` |
+| `exportCamera` | `camera` |
 
 The identity/meta header and value totals (below) are always present.
 
@@ -144,6 +145,15 @@ absent `effects` key means "unavailable", never "clear" or "no prayers". Added i
 | `current` | int | Current animation id (`-1` = none). |
 | `pose`,`idlePose` | int | Movement/idle pose animation ids. |
 | `orientation`,`currentOrientation` | int | Facing direction (0–2047). |
+
+## `camera` (object)
+
+Where the camera is looking, which is independent of the way the character faces
+(`animation.orientation`). Added in 1.7.0.
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `heading` | int | Compass degrees, 0–359: `0` north · `90` east · `180` south · `270` west. |
 
 ## `combat` (object)
 

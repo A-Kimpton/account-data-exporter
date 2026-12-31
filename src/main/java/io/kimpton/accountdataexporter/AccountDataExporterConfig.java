@@ -299,6 +299,18 @@ public interface AccountDataExporterConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "exportCamera",
+		name = "Camera",
+		description = "<p width='250'>Export the compass direction the camera is looking.</p>",
+		section = sectionsSection,
+		position = 21
+	)
+	default boolean exportCamera()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 		keyName = "exportCombatAchievementTasks",
 		name = "Combat achievement task list",
 		description = "<p width='250'>Include the full per-task list in the combat achievements section. Off exports tier totals only, which keeps the snapshot much smaller.</p>",

@@ -13,6 +13,19 @@ Bump rules: **major** = breaking change · **minor** = new top-level content blo
 
 ---
 
+## 1.7.0 — camera
+
+**Minor** · one new top-level content block · backward-compatible.
+
+`camera`: the compass direction the camera is looking, in degrees clockwise from north.
+Toggle default on.
+
+```json
+"camera": { "heading": 90 }
+```
+
+---
+
 ## 1.6.0 — Giants' Foundry
 
 **Minor** · one new top-level content block · backward-compatible.

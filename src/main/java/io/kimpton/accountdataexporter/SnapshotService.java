@@ -11,6 +11,7 @@ import io.kimpton.accountdataexporter.exporters.InventorySetupsBuilder;
 import io.kimpton.accountdataexporter.exporters.QuestsBuilder;
 import io.kimpton.accountdataexporter.exporters.SlayerBuilder;
 import io.kimpton.accountdataexporter.model.Animation;
+import io.kimpton.accountdataexporter.model.Camera;
 import io.kimpton.accountdataexporter.model.Container;
 import io.kimpton.accountdataexporter.model.GrandExchange;
 import io.kimpton.accountdataexporter.model.ItemStack;
@@ -48,7 +49,7 @@ class SnapshotService
 {
 	// Semantic schema version: major = breaking shape change, minor = new top-level
 	// content block, patch = additive fields on an existing block. 1.0.0 = launch.
-	static final String SCHEMA_VERSION = "1.6.0";
+	static final String SCHEMA_VERSION = "1.7.0";
 	static final String EXPORT_VERSION = "0.10.0";
 
 	@Inject
@@ -183,6 +184,11 @@ class SnapshotService
 			b.status(buildStatus())
 				.location(buildLocation(localPlayer))
 				.animation(buildAnimation(localPlayer));
+		}
+
+		if (config.exportCamera())
+		{
+			b.camera(new Camera(cameraHeading(client.getCameraYaw())));
 		}
 
 		if (config.exportEffects())
@@ -510,6 +516,12 @@ class SnapshotService
 		}
 		return new Location(true, wp.getX(), wp.getY(), wp.getPlane(),
 			wp.getRegionID(), wp.getRegionX(), wp.getRegionY());
+	}
+
+	/** Converts camera yaw (JAU14: 16384 units per turn, anticlockwise from north) to compass degrees. */
+	static int cameraHeading(int yaw)
+	{
+		return Math.floorMod(-Math.round(yaw * 360f / 16384f), 360);
 	}
 
 	private Animation buildAnimation(Player localPlayer)
